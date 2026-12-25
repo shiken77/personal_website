@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shican Tian · Tokyo in Motion</title>
+<title>Sijian Tian · Tokyo in Motion</title>
 <!-- 田 思俭 in Yozai Bold (OFL); only the three font chunks holding these glyphs are loaded -->
 <style>@font-face{font-family:'Yozai Name';font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@chinese-fonts/yozai@3.0.0/dist/Yozai-Bold/8c87315ab20806fa24981afd5cd0d61b.woff2) format('woff2');unicode-range:U+7530}@font-face{font-family:'Yozai Name';font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@chinese-fonts/yozai@3.0.0/dist/Yozai-Bold/d8e75038f3aa036fb43bc55939b9c10c.woff2) format('woff2');unicode-range:U+601D}@font-face{font-family:'Yozai Name';font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@chinese-fonts/yozai@3.0.0/dist/Yozai-Bold/5826c66822dcc8d17b27a9b4ead3eee2.woff2) format('woff2');unicode-range:U+4FED}</style>
 <style>
@@ -216,7 +216,7 @@ if (still) st.h = 18.67;
 function applyLang() {
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
   document.querySelectorAll('[data-t]').forEach(e => { e.textContent = TXT[lang][e.dataset.t]; });
-  $('name').innerHTML = lang === 'zh' ? '田 <span>思俭</span>' : 'Shican <span>Tian</span>';
+  $('name').innerHTML = lang === 'zh' ? '田 <span>思俭</span>' : 'Sijian <span>Tian</span>';
   $('name').classList.toggle('zh', lang === 'zh');
   document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
   $('skip').href = nextUrl();
