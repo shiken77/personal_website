@@ -16,6 +16,7 @@
     var p = new URLSearchParams(window.location.search), seen = false;
     try { seen = sessionStorage.getItem('introSeen') === '1'; } catch (e) {}
     if (p.get('from') === 'intro') {
+      document.documentElement.classList.add('from-intro'); // the transition has already shown this screen: no second fade-in
       try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
       p.delete('from');
       history.replaceState(null, '', window.location.pathname + (p.toString() ? '?' + p : '') + window.location.hash);
@@ -791,6 +792,7 @@ footer {
 
 .reveal { opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
 .reveal.visible { opacity:1; transform:translateY(0); }
+.from-intro #page-home .reveal { opacity:1; transform:none; transition:none; }
 
 /* ── HOME RESEARCH PLAYGROUND (interactive iframe) ── */
 .research-playground {
@@ -1877,7 +1879,7 @@ function applyLanguage(lang) {
 // The interactive research overview lives in an iframe; keep its language and height in sync.
 function syncResearchPlayground(lang) {
   var f = document.getElementById('research-playground');
-  if (!f) return;
+  if (!f || window.self !== window.top) return; // the intro samples this page in a hidden frame: skip the 3D game there
   var src = 'research_interactive.html?embed=1&lang=' + lang;
   if (!f.getAttribute('data-ready')) { f.setAttribute('src', src); return; }
   f.contentWindow.postMessage({ researchPlaygroundLang: lang }, '*');

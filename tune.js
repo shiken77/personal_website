@@ -6,6 +6,7 @@
  * The loop position is kept in sessionStorage so the music carries on across pages.
  */
 (function () {
+  if (window.self !== window.top) return; // silent when the intro samples the homepage in a hidden frame
   var script = document.currentScript || {dataset: {}};
   var dark = script.dataset.theme === 'dark', auto = script.dataset.auto === '1', left = script.dataset.pos === 'bottom-left';
   var store = {
@@ -18,10 +19,10 @@
   css.textContent =
     '.tune-btn{position:fixed;' + (left ? 'left' : 'right') + ':22px;bottom:22px;z-index:900;display:flex;align-items:center;gap:8px;height:42px;padding:0 15px 0 13px;border-radius:999px;' +
     'font:600 11.5px/1 ' + (dark ? "-apple-system,'Hiragino Sans','PingFang SC',system-ui,sans-serif" : 'var(--mono)') + ';letter-spacing:.5px;cursor:' + (dark ? 'pointer' : 'none') + ';' +
-    (dark ? 'border:1px solid rgba(238,242,255,.35);background:rgba(17,26,53,.85);color:#eef2ff;' : 'border:1.5px solid var(--orange);background:var(--bg2);color:var(--orange);box-shadow:0 6px 20px rgba(160,121,90,.18);') +
+    (dark ? 'border:1px solid var(--line);background:var(--card);color:var(--text);' : 'border:1.5px solid var(--orange);background:var(--bg2);color:var(--orange);box-shadow:0 6px 20px rgba(160,121,90,.18);') +
     'transition:transform .2s,background .2s,color .2s}' +
     '.tune-btn:hover{transform:translateY(-2px)}' +
-    '.tune-btn.on{' + (dark ? 'background:#eef2ff;color:#0b1124' : 'background:var(--orange);color:#fff') + '}' +
+    '.tune-btn.on{' + (dark ? 'background:var(--btn);color:var(--btnink)' : 'background:var(--orange);color:#fff') + '}' +
     '.tune-btn.wait{animation:tune-pulse 1.2s ease-in-out infinite}' +
     '@keyframes tune-pulse{50%{transform:scale(1.07)}}' +
     '.tune-bars{display:flex;align-items:flex-end;gap:2px;height:14px}' +
